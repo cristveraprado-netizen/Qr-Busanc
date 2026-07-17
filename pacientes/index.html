@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#26506b">
+  <title>Gestión de Pacientes — Consulta Psicológica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Barra superior -->
+    <header class="topbar">
+      <div class="icon-badge">🧠</div>
+      <div>
+        <h1>Gestión de Pacientes</h1>
+        <div class="sub">Consulta psicológica</div>
+      </div>
+      <div class="topbar-spacer"></div>
+    </header>
+
+    <!-- Pestañas -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="calendario"><span class="ic">📅</span>Calendario</button>
+      <button class="tab" data-tab="pacientes"><span class="ic">👥</span>Pacientes</button>
+      <button class="tab" data-tab="pagos"><span class="ic">💳</span>Pagos</button>
+    </nav>
+
+    <!-- Vista Calendario -->
+    <section class="view" id="view-calendario">
+      <div class="cal-header">
+        <div class="cal-nav">
+          <button id="cal-prev" aria-label="Anterior">‹</button>
+          <button id="cal-hoy" class="btn btn-sm btn-ghost" style="width:auto">Hoy</button>
+          <button id="cal-next" aria-label="Siguiente">›</button>
+        </div>
+        <div class="cal-title" id="cal-title">—</div>
+        <div class="view-switch">
+          <button data-vista="dia">Día</button>
+          <button data-vista="semana">Semana</button>
+          <button data-vista="mes" class="active">Mes</button>
+        </div>
+      </div>
+      <div class="leyenda">
+        <span><i class="dot verde"></i> Pagó la sesión</span>
+        <span><i class="dot rojo"></i> Pago pendiente</span>
+      </div>
+      <div id="cal-contenido"></div>
+    </section>
+
+    <!-- Vista Pacientes -->
+    <section class="view" id="view-pacientes" hidden>
+      <input type="search" class="buscador" id="buscador-pacientes" placeholder="🔎 Buscar paciente por nombre…">
+      <div id="lista-pacientes"></div>
+    </section>
+
+    <!-- Vista Pagos -->
+    <section class="view" id="view-pagos" hidden>
+      <div class="resumen-grid" id="pagos-resumen"></div>
+      <div class="aviso">
+        <span class="ic">⚠️</span>
+        <div><strong>Liquidación semanal:</strong> los pagos registrados se consolidan para la
+        transferencia de los <strong>miércoles</strong>. La emisión automática de boleta SII y la
+        pasarela de pago (Flow/Webpay) están planificadas para la <strong>Fase 2</strong>. En esta
+        versión el registro de pago y la boleta son manuales.</div>
+      </div>
+      <h3 class="seccion-titulo" style="border:none;padding:0;margin:0 0 10px">Pagos pendientes</h3>
+      <div class="tabla" id="tabla-pendientes"></div>
+      <h3 class="seccion-titulo">Liquidación de esta semana (hasta el miércoles)</h3>
+      <div class="tabla" id="tabla-semana"></div>
+    </section>
+
+    <div class="footer-nota">
+      MVP V1 · Los datos se guardan localmente en este navegador (localStorage).<br>
+      Fase 2: pasarela de pago · boleta electrónica SII · recordatorios WhatsApp · liquidación automática.
+    </div>
+  </div>
+
+  <button class="fab" id="fab" title="Nueva cita">+</button>
+
+  <!-- Contenedor de modales -->
+  <div class="modal-back" id="modal-back">
+    <div class="modal" id="modal">
+      <div class="modal-head">
+        <h2 id="modal-titulo">—</h2>
+        <button class="cerrar" id="modal-cerrar" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
